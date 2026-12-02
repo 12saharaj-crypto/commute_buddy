@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <title>CommuteBuddy — Your campus, on the way</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="CommuteBuddy home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M8 24.5V14a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v10.5M8 20h24M12 30v-5.5m16 5.5v-5.5M12 14h.02M28 14h.02M13 25h14" /></svg>
+          </span>
+          <span>commute<span class="brand-light">buddy</span></span>
+        </a>
+        <p class="side-label">YOUR SPACE</p>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="feed" type="button">
+            <span class="nav-icon">⌕</span><span>Find a ride</span>
+          </button>
+          <button class="nav-link" data-view="post" type="button">
+            <span class="nav-icon">＋</span><span>Post a ride</span>
+          </button>
+          <button class="nav-link" data-view="mine" type="button">
+            <span class="nav-icon">▤</span><span>My rides</span>
+          </button>
+        </nav>
+        <div class="campus-card">
+          <span class="campus-icon" aria-hidden="true">⌖</span>
+          <div><strong>Campus community</strong><span>Only for students</span></div>
+          <span class="online-dot" aria-label="Community active"></span>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="quiet-note"><span aria-hidden="true">✳</span> Better rides, better days.</div>
+          <button class="profile-button" id="profile-button" type="button">
+            <span class="avatar" id="user-avatar">?</span>
+            <span class="profile-copy"><strong id="user-name">Guest</strong><small id="user-email">Sign in to get started</small></span>
+            <span class="profile-more">···</span>
+          </button>
+          <button class="signout-button" id="signout-button" type="button" hidden>Sign out</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>COMMUTEBUDDY</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Find a ride</strong></div>
+          <div class="topbar-right">
+            <span class="campus-pill"><span class="online-dot"></span> Campus only</span>
+            <button class="mobile-profile" id="mobile-profile" type="button" aria-label="Sign in or view profile"><span class="avatar" id="mobile-avatar">?</span></button>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="view-panel active" id="feed-view">
+            <div class="page-heading heading-row">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> THE WAY TO CAMPUS</p>
+                <h1>Good rides start <span>here.</span></h1>
+                <p class="heading-subtitle">Find your people. Share the ride. Make the commute count.</p>
+              </div>
+              <button class="primary-button heading-cta" data-go="post" type="button"><span>＋</span> Post a ride</button>
+            </div>
+
+            <section class="filter-panel" aria-label="Filter rides">
+              <div class="filter-top">
+                <div>
+                  <p class="section-kicker">YOUR DAILY ROUTE</p>
+                  <h2>Find your ride</h2>
+                </div>
+                <span class="community-count"><span class="count-spark">✳</span> Student rides, shared simply</span>
+              </div>
+              <div class="hub-chips" id="hub-chips" role="group" aria-label="Filter by origin">
+                <button class="hub-chip selected" type="button" data-hub="">All</button>
+                <button class="hub-chip" type="button" data-hub="Banashankari Metro">Banashankari Metro</button>
+                <button class="hub-chip" type="button" data-hub="Majestic KBS">Majestic KBS</button>
+                <button class="hub-chip" type="button" data-hub="Jayanagar 4th Block">Jayanagar</button>
+                <button class="hub-chip" type="button" data-hub="Silk Board Junction">Silk Board Junction</button>
+              </div>
+              <div class="filter-bottom">
+                <span class="filter-hint"><span class="filter-icon">☷</span> Narrow your search</span>
+                <div class="select-filters">
+                  <label class="select-wrap"><span class="sr-only">Filter by mode</span>
+                    <select id="mode-filter">
+                      <option value="">All ride modes</option>
+                      <option>Auto Pool</option><option>Cab Share</option><option>Two-Wheeler</option><option>Car</option>
+                    </select><span class="select-chevron">⌄</span>
+                  </label>
+                  <label class="select-wrap"><span class="sr-only">Filter by departure time</span>
+                    <select id="time-filter">
+                      <option value="">Any time</option>
+                      <option value="morning">Morning · before noon</option>
+                      <option value="afternoon">Afternoon · 12–5</option>
+                      <option value="evening">Evening · after 5</option>
+                    </select><span class="select-chevron">⌄</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <section class="rides-section" aria-labelledby="rides-heading">
+              <div class="section-heading">
+                <div><p class="section-kicker">GOOD COMPANY AWAITS</p><h2 id="rides-heading">Rides for you <span class="live-dot"></span></h2></div>
+                <span class="result-count" id="feed-count">Loading rides...</span>
+              </div>
+              <div class="ride-grid" id="feed-rides" aria-live="polite"></div>
+            </section>
+
+            <footer class="page-footer"><span>Made for the campus commute <span class="footer-heart">♥</span></span><span>Good rides, no guesswork.</span></footer>
+          </section>
+
+          <section class="view-panel" id="post-view">
+            <div class="page-heading">
+              <p class="eyebrow"><span class="eyebrow-line"></span> MAKE THE COMMUTE BETTER</p>
+              <h1>Share your <span>ride.</span></h1>
+              <p class="heading-subtitle">A few details are all it takes to find a campus companion.</p>
+            </div>
+            <section class="form-panel">
+              <div class="form-intro"><span class="form-icon">↗</span><div><h2>Ride details</h2><p>Keep it simple. You can coordinate the rest on WhatsApp.</p></div></div>
+              <form id="post-form">
+                <div class="form-grid">
+                  <label class="field"><span>Starting hub <b>*</b></span>
+                    <input name="origin_hub" list="pickup-points" placeholder="Enter your pickup point" maxlength="120" required>
+                    <datalist id="pickup-points">
+                      <option value="Banashankari Metro"></option>
+                      <option value="Majestic KBS"></option>
+                      <option value="Jayanagar 4th Block"></option>
+                      <option value="Silk Board Junction"></option>
+                    </datalist>
+                  </label>
+                  <label class="field"><span>Destination <b>*</b></span><input name="destination" value="Campus Main Gate" maxlength="160" required></label>
+                  <label class="field"><span>Departure time <b>*</b></span><input name="departure_time" type="time" required></label>
+                  <label class="field"><span>Days <b>*</b></span><input name="days" placeholder="e.g. Mon–Fri or Weekends" maxlength="80" required></label>
+                  <label class="field"><span>Ride mode <b>*</b></span>
+                    <select name="mode" required>
+                      <option value="">Choose a ride mode</option>
+                      <option>Auto Pool</option><option>Cab Share</option><option>Two-Wheeler</option><option>Car</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>Seats available <b>*</b></span>
+                    <select name="available_seats" required>
+                      <option value="">Choose seats</option><option value="1">1 seat</option><option value="2">2 seats</option><option value="3">3 seats</option><option value="4">4 seats</option><option value="5">5 seats</option><option value="6">6 seats</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>Estimated cost per seat <b>*</b></span><div class="input-with-prefix"><span>₹</span><input name="estimated_cost_per_seat" type="number" min="0" max="999999" step="0.01" placeholder="e.g. 50" required></div></label>
+                  <label class="field"><span>Notes <small>OPTIONAL</small></span><input name="notes" maxlength="500" placeholder="Pickup details, luggage, or anything useful"></label>
+                </div>
+                <div class="form-notice"><span>ⓘ</span><span>Payment is arranged offline between riders (UPI or cash). No in-app payments.</span></div>
+                <div class="form-actions"><span class="required-note"><b>*</b> Required fields</span><button class="primary-button" type="submit"><span>＋</span> Share this ride</button></div>
+                <p class="form-message" id="post-message" role="status"></p>
+              </form>
+            </section>
+          </section>
+
+          <section class="view-panel" id="mine-view">
+            <div class="page-heading heading-row">
+              <div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR COMMUTE BOARD</p><h1>Your rides, <span>your way.</span></h1><p class="heading-subtitle">Keep track of the rides you’ve shared with the community.</p></div>
+              <button class="primary-button heading-cta" data-go="post" type="button"><span>＋</span> Post a ride</button>
+            </div>
+            <div class="mine-summary"><span class="summary-icon">▤</span><div><strong>Made by you</strong><span>Update seats as your plans come together.</span></div><span class="mine-count" id="mine-count">0 rides</span></div>
+            <section class="rides-section mine-rides-section"><div class="ride-grid" id="my-rides" aria-live="polite"></div></section>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-link active" data-view="feed" type="button"><span>⌕</span>Find</button>
+      <button class="mobile-nav-link" data-view="post" type="button"><span>＋</span>Post</button>
+      <button class="mobile-nav-link" data-view="mine" type="button"><span>▤</span>My rides</button>
+    </nav>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <div class="modal-backdrop" id="auth-backdrop" hidden>
+      <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="modal-close" id="auth-close" type="button" aria-label="Close sign in">×</button>
+        <a class="brand auth-brand" href="#"><span class="brand-mark"><svg viewBox="0 0 40 40"><path d="M8 24.5V14a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v10.5M8 20h24M12 30v-5.5m16 5.5v-5.5M12 14h.02M28 14h.02M13 25h14" /></svg></span><span>commute<span class="brand-light">buddy</span></span></a>
+        <p class="eyebrow"><span class="eyebrow-line"></span> CAMPUS, CONNECTED</p>
+        <h2 id="auth-title">Your next ride is <span>closer.</span></h2>
+        <p class="auth-subtitle">Sign in with your college email to join the ride board.</p>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" id="login-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label class="field register-field" hidden><span>Your name <b>*</b></span><input name="name" autocomplete="name" maxlength="100" placeholder="e.g. Aanya Rao"></label>
+          <label class="field"><span>College email <b>*</b></span><input name="college_email" type="email" autocomplete="email" placeholder="you@college.edu.in" required pattern="^[^@\s]+@college\.edu\.in$"></label>
+          <label class="field register-field" hidden><span>WhatsApp number <b>*</b></span><input name="whatsapp_phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. +919876543210" pattern="^\+?[0-9]{10,15}$"></label>
+          <label class="field"><span>Password <b>*</b></span><input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required></label>
+          <p class="auth-hint">Only <strong>@college.edu.in</strong> addresses can join.</p>
+          <button class="primary-button auth-submit" type="submit">Sign in <span>→</span></button>
+          <p class="auth-message" id="auth-message" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
